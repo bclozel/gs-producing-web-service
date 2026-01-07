@@ -10,6 +10,8 @@ plugins {
 group = 'com.example'
 version = '0.0.1-SNAPSHOT'
 
+ext['spring-ws.version'] = '5.1.0-SNAPSHOT'
+
 java {
 	toolchain {
 		languageVersion = JavaLanguageVersion.of(17)
@@ -17,12 +19,14 @@ java {
 }
 
 repositories {
+	mavenLocal()
 	mavenCentral()
 }
 
 // tag::dependencies[]
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-webservices'
+	implementation 'org.springframework.boot:spring-boot-starter-opentelemetry'
 	runtimeOnly 'wsdl4j:wsdl4j'
 	testImplementation 'org.springframework.boot:spring-boot-starter-webservices-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

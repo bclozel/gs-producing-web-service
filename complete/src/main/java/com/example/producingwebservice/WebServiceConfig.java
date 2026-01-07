@@ -1,7 +1,12 @@
 package com.example.producingwebservice;
 
+import io.micrometer.observation.ObservationRegistry;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.ws.WebServiceMessageFactory;
+import org.springframework.ws.soap.saaj.SaajSoapMessageFactory;
+import org.springframework.ws.transport.http.WebServiceMessageReceiverHandlerAdapter;
 import org.springframework.ws.wsdl.wsdl11.DefaultWsdl11Definition;
 import org.springframework.xml.xsd.SimpleXsdSchema;
 
@@ -16,6 +21,14 @@ public class WebServiceConfig {
 		wsdl11Definition.setTargetNamespace("https://spring.io/guides/gs-producing-web-service");
 		wsdl11Definition.setSchema(countriesWs);
 		return wsdl11Definition;
+	}
+
+	@Bean
+	public WebServiceMessageReceiverHandlerAdapter messageReceiverHandlerAdapter(ObservationRegistry observationRegistry) {
+		WebServiceMessageReceiverHandlerAdapter adapter = new WebServiceMessageReceiverHandlerAdapter();
+		adapter.setObservationRegistry(observationRegistry);
+		adapter.setMessageFactory(new SaajSoapMessageFactory());
+		return adapter;
 	}
 
 }
